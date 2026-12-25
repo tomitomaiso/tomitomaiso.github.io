@@ -1,4 +1,4 @@
-var C='europa-fcac434edc',L=['./','data.bin','docs.bin','icon.png'];
+var C='europa-fcb895bef9',L=['./','data.bin','docs.bin','icon.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return Promise.all(L.map(function(u){return fetch(new Request(u,{cache:'reload'})).then(function(r){if(!r.ok)throw 0;return c.put(u,r)})}))}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){var o=k.filter(function(n){return n.indexOf('europa-')==0&&n!=C});return Promise.all(o.map(function(n){return caches.delete(n)})).then(function(){return self.clients.claim()}).then(function(){if(!o.length)return;return self.clients.matchAll({type:'window'}).then(function(w){w.forEach(function(x){var u=new URL(x.url);u.search='?v='+C.slice(7);if(x.navigate)x.navigate(u.href).catch(function(){})})})})}))});
 self.addEventListener('fetch',function(e){var u=new URL(e.request.url);if(e.request.method!='GET'||u.origin!=location.origin)return;var k=e.request.mode=='navigate'?'./':e.request;
